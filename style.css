@@ -18,6 +18,8 @@
   --dim: #b4ccd4;
   --amber: #ffc97c;
   --link: #8fd3e6;
+  --beam: rgba(190, 240, 255, 0.11);
+  --glow: rgba(120, 220, 235, 0.22);
 }
 
 @media (prefers-color-scheme: light) {
@@ -30,6 +32,8 @@
     --dim: #4b6773;
     --amber: #a8640c;
     --link: #1d6f88;
+    --beam: rgba(255, 255, 255, 0.55);
+    --glow: rgba(255, 255, 255, 0.7);
   }
 }
 
@@ -48,6 +52,74 @@ body {
   color: var(--text);
   font: 500 17px/1.6 "Nunito", system-ui, sans-serif;
   padding: 48px 16px;
+}
+
+/* The water behind the panel: light from the game's one sun, upper left. Only transforms and
+   opacity move, so the browser composites it without painting, and nothing of it is in front of
+   the panel. Without motion the light holds still. Clownfish swam here once, as the icon's fish
+   sliding across and then cut into slices to bend: without the game's swimming they read as
+   stickers, so they were taken out (2026-11-10). */
+.sea {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sea::before {
+  content: "";
+  position: absolute;
+  inset: -10% -10% auto;
+  height: 45%;
+  background: radial-gradient(ellipse 45% 70% at 30% 0, var(--glow), transparent 70%);
+  animation: glow 14s ease-in-out infinite alternate;
+}
+
+.beam {
+  position: absolute;
+  top: -20vh;
+  height: 150vh;
+  background: linear-gradient(90deg, transparent, var(--beam) 50%, transparent);
+  -webkit-mask-image: linear-gradient(#000 10%, transparent 85%);
+  mask-image: linear-gradient(#000 10%, transparent 85%);
+  transform-origin: 50% 0;
+  animation: sway 19s ease-in-out infinite alternate;
+}
+
+.beam:nth-child(1) { left: 8%;  width: 90px;  --tilt: -22deg; animation-duration: 21s; }
+.beam:nth-child(2) { left: 21%; width: 160px; --tilt: -19deg; animation-duration: 17s; animation-delay: -6s; }
+.beam:nth-child(3) { left: 33%; width: 70px;  --tilt: -24deg; animation-duration: 23s; animation-delay: -11s; }
+.beam:nth-child(4) { left: 44%; width: 130px; --tilt: -17deg; animation-duration: 19s; animation-delay: -3s; }
+.beam:nth-child(5) { left: 58%; width: 60px;  --tilt: -21deg; animation-duration: 25s; animation-delay: -15s; }
+
+@keyframes sway {
+  from { transform: rotate(var(--tilt)); opacity: 0.45; }
+  50%  { opacity: 1; }
+  to   { transform: rotate(calc(var(--tilt) + 3deg)); opacity: 0.6; }
+}
+
+@keyframes glow {
+  from { opacity: 0.7; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea::before,
+  .beam {
+    animation: none;
+  }
+
+  .beam {
+    transform: rotate(var(--tilt));
+    opacity: 0.7;
+  }
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 main {
