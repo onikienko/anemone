@@ -138,6 +138,73 @@ footer a {
   color: inherit;
 }
 
+/* The press kit: wider, for its pictures. */
+.wide main,
+.wide footer {
+  max-width: 960px;
+}
+
+.trailer {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #000;
+  margin: 0 0 8px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 20px;
+  margin: 0 0 10px;
+}
+
+.facts dt {
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+/* The first spans the row, so the seven fill it evenly. */
+.shots figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--rim);
+}
+
+.shots figcaption {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
+blockquote {
+  margin: 0 0 10px;
+  padding-left: 16px;
+  border-left: 3px solid var(--amber);
+  font-style: italic;
+}
+
 @media (max-width: 520px) {
   main {
     padding: 24px 18px;
@@ -159,5 +226,18 @@ footer a {
   .title.small img {
     width: 48px;
     height: 48px;
+  }
+
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .facts dd {
+    margin-bottom: 8px;
   }
 }
